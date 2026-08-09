@@ -12,6 +12,7 @@ This repository is scaffolded as a healthcare-first enterprise monorepo.
 ## Top-Level Layout
 
 - `apps/healthcare_plus`: healthcare claims intelligence, cost prediction, claims classification, risk prediction, model serving, and monitoring capabilities
+- `apps/healthcare_plus/frontend`: healthcare dashboard UI scaffold
 - `packages/platform_core`: application factory, health checks, logging, settings, and exceptions
 
 ## Module Tree
@@ -35,6 +36,14 @@ Each healthcare module is scaffolded as its own deployable microservice entrypoi
 - `healthcare_plus.modules.risk_prediction.app`
 - `healthcare_plus.modules.model_serving.app`
 - `healthcare_plus.modules.monitoring.app`
+
+The frontend is separate from the Python services and is intended to consume these APIs as the UI layer for the platform.
+
+## Delivery Shape
+
+- Containers are built from the repo root using dedicated Dockerfiles for the backend and frontend.
+- Kubernetes manifests live under `deploy/kubernetes/healthcare-plus/base`.
+- GitHub Actions builds/pushes images and applies the manifests to a Kubernetes cluster on `main`.
 
 ## Near-Term Expansion Points
 

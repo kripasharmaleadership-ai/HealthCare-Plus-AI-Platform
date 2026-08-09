@@ -1,0 +1,105 @@
+name: Deploy Healthcare Plus
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/healthcare_plus/**"
+      - "packages/platform_core/**"
+      - "deploy/kubernetes/**"
+      - "requirements-backend.txt"
+      - ".github/workflows/deploy-healthcare-plus.yml"
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  BACKEND_IMAGE: ghcr.io/${{ github.repository_owner }}/healthcare-plus-backend
+  FRONTEND_IMAGE: ghcr.io/${{ github.repository_owner }}/healthcare-plus-frontend
+  K8S_NAMESPACE: healthcare-plus
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/healthcare_plus/Dockerfile
+          push: true
+          tags: |
+            ${{ env.BACKEND_IMAGE }}:${{ github.sha }}
+
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/healthcare_plus/frontend/Dockerfile
+          push: true
+          build-args: |
+            VITE_API_BASE_URL=/api/v1
+          tags: |
+            ${{ env.FRONTEND_IMAGE }}:${{ github.sha }}
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: 'v1.31.0'
+
+      - name: Configure kubeconfig
+        run: |
+          mkdir -p "$HOME/.kube"
+          echo "${KUBE_CONFIG_DATA}" | base64 -d > "$HOME/.kube/config"
+        env:
+          KUBE_CONFIG_DATA: ${{ secrets.KUBE_CONFIG_DATA }}
+
+      - name: Apply Kubernetes base manifests
+        run: |
+          kubectl apply -k deploy/kubernetes/healthcare-plus/base
+
+      - name: Update backend images
+        run: |
+          kubectl -n "${K8S_NAMESPACE}" set image deployment/healthcare-plus-api backend="${BACKEND_IMAGE}:${GITHUB_SHA}"
+          kubectl -n "${K8S_NAMESPACE}" set image deployment/healthcare-plus-claims backend="${BACKEND_IMAGE}:${GITHUB_SHA}"
+          kubectl -n "${K8S_NAMESPACE}" set image deployment/healthcare-plus-cost backend="${BACKEND_IMAGE}:${GITHUB_SHA}"
+          kubectl -n "${K8S_NAMESPACE}" set image deployment/healthcare-plus-classification backend="${BACKEND_IMAGE}:${GITHUB_SHA}"
+          kubectl -n "${K8S_NAMESPACE}" set image deployment/healthcare-plus-risk backend="${BACKEND_IMAGE}:${GITHUB_SHA}"
+          kubectl -n "${K8S_NAMESPACE}" set image deployment/healthcare-plus-serving backend="${BACKEND_IMAGE}:${GITHUB_SHA}"
+          kubectl -n "${K8S_NAMESPACE}" set image deployment/healthcare-plus-monitoring backend="${BACKEND_IMAGE}:${GITHUB_SHA}"
+        env:
+          BACKEND_IMAGE: ${{ env.BACKEND_IMAGE }}
+          GITHUB_SHA: ${{ github.sha }}
+
+      - name: Update frontend image
+        run: |
+          kubectl -n "${K8S_NAMESPACE}" set image deployment/healthcare-plus-web frontend="${FRONTEND_IMAGE}:${GITHUB_SHA}"
+        env:
+          FRONTEND_IMAGE: ${{ env.FRONTEND_IMAGE }}
+          GITHUB_SHA: ${{ github.sha }}
+
+      - name: Wait for rollout
+        run: |
+          kubectl -n "${K8S_NAMESPACE}" rollout status deployment/healthcare-plus-api
+          kubectl -n "${K8S_NAMESPACE}" rollout status deployment/healthcare-plus-web

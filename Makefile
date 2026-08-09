@@ -1,7 +1,10 @@
-.PHONY: run-healthcare run-healthcare-claims run-healthcare-cost run-healthcare-claims-classification run-healthcare-risk run-healthcare-serving run-healthcare-monitoring lint test
+.PHONY: run-healthcare run-healthcare-web run-healthcare-claims run-healthcare-cost run-healthcare-claims-classification run-healthcare-risk run-healthcare-serving run-healthcare-monitoring lint test
 
 run-healthcare:
 	python -m uvicorn healthcare_plus.app:app --app-dir apps/healthcare_plus/src --reload
+
+run-healthcare-web:
+	cd apps/healthcare_plus/frontend && npm run dev
 
 run-healthcare-claims:
 	python -m uvicorn healthcare_plus.modules.claims_intelligence.app:app --app-dir apps/healthcare_plus/src --reload

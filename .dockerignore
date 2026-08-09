@@ -1,0 +1,16 @@
+.git
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.ruff_cache
+.mypy_cache
+apps/**/__pycache__
+apps/**/.pytest_cache
+apps/healthcare_plus/frontend/node_modules
+apps/healthcare_plus/frontend/dist
+apps/healthcare_plus/frontend/.vite
+node_modules
+dist

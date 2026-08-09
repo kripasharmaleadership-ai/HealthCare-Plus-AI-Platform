@@ -1,0 +1,268 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  --bg: #08131f;
+  --bg-soft: #0d1d2d;
+  --surface: rgba(14, 29, 43, 0.82);
+  --surface-border: rgba(157, 203, 255, 0.16);
+  --text: #edf6ff;
+  --muted: #95a9bc;
+  --accent: #69d2b4;
+  --accent-2: #f2b86b;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(105, 210, 180, 0.18), transparent 32%),
+    radial-gradient(circle at top right, rgba(242, 184, 107, 0.14), transparent 28%),
+    linear-gradient(180deg, #06101a 0%, #091623 55%, #040b12 100%);
+  color: var(--text);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 75%);
+}
+
+.shell {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+
+.hero,
+.architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.hero {
+  align-items: stretch;
+  padding-top: 24px;
+}
+
+.hero-copy,
+.hero-panel,
+.module-card,
+.architecture-card {
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  border-radius: 24px;
+}
+
+.hero-copy {
+  padding: 36px;
+}
+
+.hero-copy h1,
+.section-heading h2 {
+  margin: 0;
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.7rem, 5vw, 5rem);
+  line-height: 0.96;
+  max-width: 11ch;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lede {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 18px 0 0;
+}
+
+.signal-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.signal-card,
+.module-chip,
+.module-card,
+.architecture-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.signal-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.signal-card span,
+.module-chip p,
+.module-card p,
+.architecture-card p,
+.architecture-card li {
+  color: var(--muted);
+}
+
+.signal-card strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 1.05rem;
+}
+
+.hero-panel {
+  padding: 24px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.panel-header span,
+.status-badge {
+  color: var(--accent-2);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+
+.panel-header strong {
+  font-size: 1.1rem;
+}
+
+.module-stack,
+.module-grid,
+.architecture-grid {
+  gap: 16px;
+}
+
+.module-stack {
+  display: grid;
+}
+
+.module-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.module-chip strong,
+.module-card h3,
+.architecture-card h3 {
+  display: block;
+  margin: 0 0 6px;
+}
+
+.section {
+  margin-top: 32px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  max-width: 18ch;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.module-card,
+.architecture-card {
+  padding: 22px;
+}
+
+.module-card::after,
+.architecture-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -55% auto;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(105, 210, 180, 0.18), transparent 65%);
+  pointer-events: none;
+}
+
+.module-card h3 {
+  font-size: 1.2rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  margin-bottom: 14px;
+}
+
+.architecture-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.architecture-card.accent {
+  background: linear-gradient(135deg, rgba(105, 210, 180, 0.16), rgba(242, 184, 107, 0.12));
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .architecture-grid,
+  .module-grid,
+  .signal-row {
+    grid-template-columns: 1fr;
+  }
+
+  .shell {
+    width: min(100% - 24px, 1200px);
+  }
+
+  .hero-copy {
+    padding: 26px;
+  }
+
+  .hero-copy h1 {
+    max-width: none;
+  }
+}
