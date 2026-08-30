@@ -1,0 +1,11 @@
+ICD10_Diagnosis_Code,Diagnosis_Description,CPT_Procedure_Code,Procedure_Description,Baseline_Min_Cost_INR,Baseline_Max_Cost_INR
+E11.9,Type 2 Diabetes Mellitus,99213,Outpatient Consultation,500,1500
+I10,Essential Primary Hypertension,99214,Detailed Office Visit,800,2500
+J18.9,"Pneumonia, Unspecified",94640,Airway Treatment / Nebulization,1500,5000
+K35.80,Acute Appendicitis,44950,Appendectomy Procedure,25000,60000
+I21.9,Acute Myocardial Infarction,92920,Percutaneous Coronary Angioplasty,75000,220000
+M17.11,Osteoarthritis of Right Knee,27447,Total Knee Arthroplasty,120000,280000
+A09,Infectious Gastroenteritis,96360,IV Hydration Infusion,2000,8000
+S72.001A,Fracture of Femur Neck,27236,Open Reduction Internal Fixation,45000,110000
+Z38.00,Single Liveborn Infant (Delivery),59400,Obstetrical Care & Normal Delivery,20000,55000
+N39.0,Urinary Tract Infection,87070,Urinary Culture & Diagnostics,600,1800
